@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="design_projeto.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>projeto</title>
+</head>
+<body>
+    <h1>O Projeto</h1>
+
+    <nav class="navbar">
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="projeto.html">Projeto</a></li>
+
+<li><a href="autores.html">Autores</a></li>
+
+<input type="text" id="pesquisa" placeholder="Search..." onkeypress="pesquisar(event)">
+<button onclick="limparPesquisa()">⟲</button>
+<script>
+function pesquisar(event) {
+if (event.key === "Enter") {
+ 
+let termo = document.getElementById("pesquisa").value;
+let texto = document.getElementById("textoProjeto");
+ 
+// Remove destaques anteriores
+texto.innerHTML = texto.innerHTML
+.replaceAll("<mark>", "")
+.replaceAll("</mark>", "");
+ 
+if (termo.trim() !== "") {
+ 
+let regex = new RegExp(termo, "gi");
+ 
+texto.innerHTML = texto.innerHTML.replace(
+regex,
+match => `<mark>${match}</mark>`
+);
+ 
+let primeiroResultado = texto.querySelector("mark");
+ 
+if (primeiroResultado) {
+ 
+primeiroResultado.scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
+ 
+} else {
+ 
+alert("Não encontrado.");
+ 
+}
+}
+}
+}
+ 
+function limparPesquisa() {
+ 
+let texto = document.getElementById("textoProjeto");
+let pesquisa = document.getElementById("pesquisa");
+ 
+texto.innerHTML = texto.innerHTML
+.replaceAll("<mark>", "")
+.replaceAll("</mark>", "");
+ 
+pesquisa.value = "";
+}
+</script>
+
+</ul>
+</nav>
+
+<h2>Projeto Livro dos Mortos</h2>
+<p id="textoProjeto">
+O Livro dos Mortos é uma coleção de textos funerários do Antigo Egito.
+O principal objetivo destes escritos era orientar os falecidos durante a
+sua viagem para a vida após a morte, fornecendo instruções, orações e
+fórmulas mágicas para superar obstáculos e alcançar a eternidade.
+</p>
+
+<div class="img">
+    <img src="imagens/black book of the dead.jpg" alt="img">
+    </div>
+    <div class="background">
+<img src="imagens/background do trabalho.jpg" alt="img1">
+    </div>
+</body>
+</html>

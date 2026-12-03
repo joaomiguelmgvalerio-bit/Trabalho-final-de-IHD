@@ -1,0 +1,45 @@
+body{
+background-image: url(imagens/background\ do\ trabalho.jpg);
+}
+h1 {
+text-shadow: 2px 2px 8px rgb(255, 0, 0);
+font-size: 50pt;
+text-align: center;
+}
+.navbar{
+background-color: #1f4d4d;
+padding: 15px;
+border-radius: 10px;
+width: 80%;
+margin: 20px auto;
+}
+.nav-links{
+list-style: none;
+text-align: center;
+}
+.nav-links li{
+display: inline-block;
+margin: 0 15px;
+}
+.nav-links a{
+text-decoration: none;
+color: white;
+font-size: 20px;
+font-weight: bold;
+padding: 10px 15px;
+border-radius: 5px;
+transition: 0.3s;
+}
+.nav-links a:hover{
+background-color: white;
+color: #1f4d4d;
+}
+mark {
+background-color: rgb(17, 167, 222);
+color: black;
+}
+button {
+padding: 3px 8px;
+margin-left: 5px;
+cursor: pointer;
+}

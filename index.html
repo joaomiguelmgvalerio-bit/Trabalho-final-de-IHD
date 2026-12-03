@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="design.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trabalho final IHD</title>
+</head>
+<body>
+
+
+
+    <h1>Trabalho final</h1>
+    <nav class="navbar">
+
+<ul class="nav-links">
+
+<li><a href="index.html">Home</a></li>
+
+<li><a href="projeto.html">Projeto</a></li>
+
+<li><a href="autores.html">Autores</a></li>
+
+<input type="text" id="pesquisa" placeholder="Search..." onkeypress="pesquisar(event)">
+<button onclick="limparPesquisa()">⟲</button>
+<script>
+function pesquisar(event) {
+if (event.key === "Enter") {
+ 
+let termo = document.getElementById("pesquisa").value;
+let texto = document.getElementById("texto");
+ 
+texto.innerHTML = texto.innerHTML
+.replaceAll("<mark>", "")
+.replaceAll("</mark>", "");
+ 
+if (termo.trim() !== "") {
+ 
+let regex = new RegExp(termo, "gi");
+texto.innerHTML = texto.innerHTML.replace(
+regex,
+match => `<mark>${match}</mark>`
+);
+let primeiroResultado = texto.querySelector("mark");
+if (primeiroResultado) {
+primeiroResultado.scrollIntoView({
+behavior: "smooth",
+block: "center"
+});
+} else {
+alert("Não encontrado.");
+}
+}
+}
+}
+function limparPesquisa() {
+let texto = document.getElementById("texto");
+let pesquisa = document.getElementById("pesquisa");
+texto.innerHTML = texto.innerHTML
+.replaceAll("<mark>", "")
+.replaceAll("</mark>", "");
+pesquisa.value = "";
+}
+</script>
+</ul>
+    
+</nav>
+</body>
+</html>
