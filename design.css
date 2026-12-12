@@ -1,45 +1,297 @@
-body{
-background-image: url(imagens/background\ do\ trabalho.jpg);
+body {
+    background-image: url("imagens/background do trabalho.jpg");
+    background-size: auto;
+    background-position: center;
+    background-repeat: repeat;
+    background-attachment: fixed;
 }
+
 h1 {
-text-shadow: 2px 2px 8px rgb(255, 0, 0);
-font-size: 50pt;
-text-align: center;
+    text-shadow: 2px 2px 8px rgb(255, 0, 0);
+    font-size: 50pt;
+    text-align: center;
 }
-.navbar{
-background-color: #1f4d4d;
-padding: 15px;
-border-radius: 10px;
-width: 80%;
-margin: 20px auto;
+
+.navbar {
+    background-color: #1f4d4d;
+    padding: 15px 20px;
+    border-radius: 10px;
+    width: 80%;
+    margin: 20px auto;
+    box-sizing: border-box;
+    position: relative;
+    z-index: 10;
 }
-.nav-links{
-list-style: none;
-text-align: center;
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
 }
-.nav-links li{
-display: inline-block;
-margin: 0 15px;
+
+.nav-links li {
+    display: inline-block;
+    margin: 0;
 }
-.nav-links a{
-text-decoration: none;
-color: white;
-font-size: 20px;
-font-weight: bold;
-padding: 10px 15px;
-border-radius: 5px;
-transition: 0.3s;
+
+.nav-links a {
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: 0.3s;
 }
-.nav-links a:hover{
-background-color: white;
-color: #1f4d4d;
+
+.nav-links a:hover {
+    background-color: white;
+    color: #1f4d4d;
 }
-mark {
-background-color: rgb(17, 167, 222);
-color: black;
+
+/* Barra de pesquisa */
+
+.pesquisa-item {
+    position: relative;
 }
-button {
-padding: 3px 8px;
-margin-left: 5px;
-cursor: pointer;
+
+.pesquisa-container {
+    position: relative;
+    width: 260px;
+}
+
+.barra-pesquisa {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    background-color: white;
+    border: 2px solid #d5e0dc;
+    border-radius: 25px;
+    padding: 4px 10px;
+    transition: 0.3s;
+}
+
+.barra-pesquisa:focus-within {
+    border-color: #b94a48;
+    box-shadow: 0 0 8px rgba(185, 74, 72, 0.4);
+}
+
+.icone-pesquisa {
+    color: #1f4d4d;
+    font-size: 23px;
+    margin-right: 7px;
+}
+
+.barra-pesquisa input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    padding: 8px 0;
+    color: #222;
+}
+
+.barra-pesquisa input::placeholder {
+    color: #777;
+}
+
+.barra-pesquisa button {
+    border: none;
+    background: transparent;
+    color: #1f4d4d;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 4px 5px;
+    margin: 0;
+    transition: 0.2s;
+}
+
+.barra-pesquisa button:hover {
+    color: #b94a48;
+    transform: scale(1.1);
+}
+
+/* Caixa de resultados */
+
+.resultados-pesquisa {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 360px;
+    max-width: 85vw;
+    max-height: 380px;
+    overflow-y: auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.3);
+    text-align: left;
+    z-index: 1000;
+    color: #222;
+}
+
+.resultados-pesquisa[hidden] {
+    display: none;
+}
+
+.resultado-item {
+    display: block;
+    padding: 12px 15px;
+    color: #222;
+    text-decoration: none;
+    border-bottom: 1px solid #e5e5e5;
+    transition: background-color 0.2s;
+}
+
+.resultado-item:last-child {
+    border-bottom: none;
+}
+
+.resultado-item:hover,
+.resultado-item:focus {
+    background-color: #edf4f2;
+    outline: none;
+}
+
+.resultado-pagina {
+    display: block;
+    color: #1f4d4d;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.resultado-titulo {
+    display: block;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.resultado-excerto {
+    display: block;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #555;
+}
+
+.resultado-mensagem {
+    padding: 15px;
+    font-size: 14px;
+    color: #555;
+    text-align: center;
+}
+
+.resultado-excerto mark,
+#texto mark {
+    background-color: #ffe36e;
+    color: #222;
+    border-radius: 3px;
+    padding: 1px 2px;
+}
+
+/* Conteúdo da página */
+
+#texto {
+    width: 70%;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    font-size: 20px;
+    line-height: 1.8;
+    text-align: justify;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.5);
+    box-sizing: border-box;
+}
+
+#texto h2 {
+    text-align: center;
+    font-size: 30pt;
+    color: white;
+    text-shadow: 2px 2px 8px black;
+    scroll-margin-top: 30px;
+}
+
+.img {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.img img {
+    width: 500px;
+    max-width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgb(0, 0, 0);
+    margin: 10px;
+}
+
+#texto mark {
+    background-color: #ffe36e;
+    color: black;
+}
+
+/* Telemóveis e ecrãs pequenos */
+
+@media (max-width: 800px) {
+    .navbar {
+        width: 92%;
+    }
+
+    .nav-links {
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 17px;
+        padding: 8px 10px;
+    }
+
+    .pesquisa-container {
+        width: 250px;
+    }
+
+    #texto {
+        width: 90%;
+        padding: 18px;
+        font-size: 17px;
+    }
+
+    #texto h2 {
+        font-size: 24pt;
+    }
+
+    h1 {
+        font-size: 38pt;
+    }
+}
+
+@media (max-width: 500px) {
+    .nav-links {
+        flex-direction: column;
+    }
+
+    .pesquisa-container {
+        width: 250px;
+    }
+
+    .resultados-pesquisa {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    #texto {
+        width: 94%;
+    }
 }

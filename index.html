@@ -1,69 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
-    <link rel="stylesheet" href="design.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trabalho final IHD</title>
+    <link rel="stylesheet" href="design.css">
+    <script src="pesquisa.js" defer></script>
 </head>
 <body>
 
-
-
     <h1>Trabalho final</h1>
+
     <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projeto.html">Projeto</a></li>
+            <li><a href="autores.html">Ficha Técnica</a></li>
 
-<ul class="nav-links">
+            <li class="pesquisa-item">
+                <div class="pesquisa-container">
+                    <form class="barra-pesquisa" id="formPesquisa" role="search">
+                        <span class="icone-pesquisa" aria-hidden="true">⌕</span>
+                        <input
+                            type="search"
+                            id="pesquisa"
+                            placeholder="Pesquisar no site..."
+                            aria-label="Pesquisar em todo o site"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="limparPesquisa" aria-label="Limpar pesquisa">✕</button>
+                    </form>
+                    <div id="resultadosPesquisa" class="resultados-pesquisa" role="region" aria-live="polite" hidden></div>
+                </div>
+            </li>
+        </ul>
+    </nav>
 
-<li><a href="index.html">Home</a></li>
+    <div id="texto">
 
-<li><a href="projeto.html">Projeto</a></li>
+        <h2>O Livro dos Mortos do Antigo Egito</h2>
 
-<li><a href="autores.html">Autores</a></li>
+        <p>
+            Este trabalho, realizado no âmbito da unidade curricular de
+            Introdução às Humanidades Digitais (IHD), tem como objetivo
+            analisar o projeto digital «Das altägyptische Totenbuch»,
+            também conhecido como Book of the Dead Project.
+        </p>
 
-<input type="text" id="pesquisa" placeholder="Search..." onkeypress="pesquisar(event)">
-<button onclick="limparPesquisa()">⟲</button>
-<script>
-function pesquisar(event) {
-if (event.key === "Enter") {
- 
-let termo = document.getElementById("pesquisa").value;
-let texto = document.getElementById("texto");
- 
-texto.innerHTML = texto.innerHTML
-.replaceAll("<mark>", "")
-.replaceAll("</mark>", "");
- 
-if (termo.trim() !== "") {
- 
-let regex = new RegExp(termo, "gi");
-texto.innerHTML = texto.innerHTML.replace(
-regex,
-match => `<mark>${match}</mark>`
-);
-let primeiroResultado = texto.querySelector("mark");
-if (primeiroResultado) {
-primeiroResultado.scrollIntoView({
-behavior: "smooth",
-block: "center"
-});
-} else {
-alert("Não encontrado.");
-}
-}
-}
-}
-function limparPesquisa() {
-let texto = document.getElementById("texto");
-let pesquisa = document.getElementById("pesquisa");
-texto.innerHTML = texto.innerHTML
-.replaceAll("<mark>", "")
-.replaceAll("</mark>", "");
-pesquisa.value = "";
-}
-</script>
-</ul>
-    
-</nav>
+        <p>
+            O projeto dedica-se ao estudo e à divulgação do Livro dos Mortos
+            do Antigo Egito através de ferramentas digitais. Trata-se de um
+            arquivo digital que reúne informações, imagens, descrições e
+            bibliografia sobre diferentes testemunhos deste importante
+            conjunto de textos funerários egípcios.
+        </p>
+
+        <div class="img">
+            <img src="imagens/image2.jpeg" alt="Representação do Livro dos Mortos">
+        </div>
+
+        <h2>O que é o Livro dos Mortos?</h2>
+
+        <p>
+            O Livro dos Mortos é uma coleção de textos funerários do Antigo
+            Egito, constituída por cerca de 200 capítulos. Estes textos
+            podiam surgir acompanhados por ilustrações, conhecidas como
+            vinhetas, e tinham como finalidade orientar os falecidos na
+            viagem para a vida após a morte.
+        </p>
+
+        <p>
+            Os testemunhos encontram-se em diferentes tipos de objetos,
+            como papiros, tecidos de linho, couro, caixões e sarcófagos.
+            Estes materiais apresentam diferenças na organização e na
+            quantidade de textos e ilustrações preservados.
+        </p>
+
+        <div class="img">
+            <img src="imagens/image3.png" alt="Ilustração egípcia do Livro dos Mortos">
+        </div>
+
+        <h2>O projeto digital</h2>
+
+        <p>
+            O Book of the Dead Project funciona como um arquivo digital
+            de testemunhos do Livro dos Mortos. Reúne descrições,
+            imagens, bibliografia, traduções e visualizações que permitem
+            estudar os objetos e os sortilégios que contêm.
+        </p>
+
+        <p>
+            O projeto enquadra-se na área da Egiptologia e estabelece
+            uma ligação com as Humanidades Digitais, através da edição
+            digital, das bases de dados e da visualização de informação.
+        </p>
+
+        <p>
+            O arquivo permite consultar e comparar testemunhos que se
+            encontram atualmente em museus e coleções de diferentes
+            países, facilitando o trabalho de investigadores e de
+            qualquer pessoa interessada no Antigo Egito.
+        </p>
+
+        <h2>Objetivo do nosso trabalho</h2>
+
+        <p>
+            Ao longo deste trabalho pretendemos compreender a origem,
+            os objetivos e a organização do projeto, identificar os
+            seus responsáveis e instituições envolvidas e analisar
+            as ferramentas disponibilizadas aos utilizadores.
+        </p>
+
+        <p>
+            Pretendemos ainda perceber de que forma as tecnologias
+            digitais contribuem para a preservação, o estudo e a
+            divulgação do património cultural.
+        </p>
+
+    </div>
+
 </body>
 </html>

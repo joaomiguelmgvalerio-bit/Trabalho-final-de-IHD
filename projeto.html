@@ -1,94 +1,433 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
-    <link rel="stylesheet" href="design_projeto.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>projeto</title>
+    <title>Projeto - Livro dos Mortos</title>
+    <link rel="stylesheet" href="design_projeto.css">
+    <script src="pesquisa.js" defer></script>
 </head>
 <body>
+
     <h1>O Projeto</h1>
 
     <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="projeto.html">Projeto</a></li>
+            <li><a href="autores.html">Ficha Técnica</a></li>
 
-<ul class="nav-links">
+            <li class="pesquisa-item">
+                <div class="pesquisa-container">
+                    <form class="barra-pesquisa" id="formPesquisa" role="search">
+                        <span class="icone-pesquisa" aria-hidden="true">⌕</span>
+                        <input
+                            type="search"
+                            id="pesquisa"
+                            placeholder="Pesquisar no site..."
+                            aria-label="Pesquisar em todo o site"
+                            autocomplete="off"
+                        >
+                        <button type="button" id="limparPesquisa" aria-label="Limpar pesquisa">✕</button>
+                    </form>
+                    <div id="resultadosPesquisa" class="resultados-pesquisa" role="region" aria-live="polite" hidden></div>
+                </div>
+            </li>
+        </ul>
+    </nav>
 
-<li><a href="index.html">Home</a></li>
+    <div id="textoProjeto">
 
-<li><a href="projeto.html">Projeto</a></li>
+        <h2>Projeto Livro dos Mortos</h2>
 
-<li><a href="autores.html">Autores</a></li>
+        <p>
+            O projeto «Das altägyptische Totenbuch», também conhecido
+            como Book of the Dead Project, é um arquivo digital dedicado
+            ao estudo dos testemunhos do Livro dos Mortos do Antigo Egito.
+            O site oficial é:
+            <a href="https://totenbuch.awk.nrw.de" target="_blank">
+                totenbuch.awk.nrw.de
+            </a>.
+        </p>
 
-<input type="text" id="pesquisa" placeholder="Search..." onkeypress="pesquisar(event)">
-<button onclick="limparPesquisa()">⟲</button>
-<script>
-function pesquisar(event) {
-if (event.key === "Enter") {
- 
-let termo = document.getElementById("pesquisa").value;
-let texto = document.getElementById("textoProjeto");
- 
-// Remove destaques anteriores
-texto.innerHTML = texto.innerHTML
-.replaceAll("<mark>", "")
-.replaceAll("</mark>", "");
- 
-if (termo.trim() !== "") {
- 
-let regex = new RegExp(termo, "gi");
- 
-texto.innerHTML = texto.innerHTML.replace(
-regex,
-match => `<mark>${match}</mark>`
-);
- 
-let primeiroResultado = texto.querySelector("mark");
- 
-if (primeiroResultado) {
- 
-primeiroResultado.scrollIntoView({
-behavior: "smooth",
-block: "center"
-});
- 
-} else {
- 
-alert("Não encontrado.");
- 
-}
-}
-}
-}
- 
-function limparPesquisa() {
- 
-let texto = document.getElementById("textoProjeto");
-let pesquisa = document.getElementById("pesquisa");
- 
-texto.innerHTML = texto.innerHTML
-.replaceAll("<mark>", "")
-.replaceAll("</mark>", "");
- 
-pesquisa.value = "";
-}
-</script>
+        <h2>1. Por que escolhemos este projeto?</h2>
 
-</ul>
-</nav>
+        <p>
+            Escolhemos este projeto por constar da lista de projetos da
+            Associação Europeia de Humanidades Digitais (EADH), como
+            indicado no guião da unidade curricular. Além disso,
+            considerámos que é um exemplo claro de como as tecnologias
+            digitais podem ser utilizadas para estudar, organizar e
+            divulgar artefactos culturais.
+        </p>
 
-<h2>Projeto Livro dos Mortos</h2>
-<p id="textoProjeto">
-O Livro dos Mortos é uma coleção de textos funerários do Antigo Egito.
-O principal objetivo destes escritos era orientar os falecidos durante a
-sua viagem para a vida após a morte, fornecendo instruções, orações e
-fórmulas mágicas para superar obstáculos e alcançar a eternidade.
-</p>
+        <div class="img">
+            <img src="imagens/image1.jpeg" alt="European Association for Digital Humanities">
+        </div>
 
-<div class="img">
-    <img src="imagens/black book of the dead.jpg" alt="img">
+        <h2>2. O que contém o projeto e em que área se enquadra?</h2>
+
+        <p>
+            O Livro dos Mortos egípcio é um corpus constituído por cerca
+            de 200 capítulos, apresentados sob a forma de textos e/ou
+            ilustrações, conhecidas como vinhetas. Estes capítulos
+            encontram-se preservados em cerca de 3000 objetos, com
+            diferentes níveis de conservação, organização e integralidade.
+        </p>
+
+        <p>
+            O arquivo digital reúne descrições, imagens e bibliografia
+            destes testemunhos, assim como visualizações e análises dos
+            objetos, dos sortilégios e dos motivos que apresentam.
+        </p>
+
+        <p>
+            Os objetos abrangem um período que vai do final da
+            17.ª dinastia até à época romana. Entre os materiais
+            encontram-se papiros, linho, couro, caixões e sarcófagos.
+        </p>
+
+        <p>
+            O projeto inclui ainda traduções de centenas de sortilégios,
+            realizadas por Burkhard Backes, e uma base de dados
+            bibliográfica construída ao longo de aproximadamente
+            20 anos.
+        </p>
+
+        <p>
+            Enquadra-se na Egiptologia, nomeadamente na filologia e na
+            história da arte do Antigo Egito, estando também relacionado
+            com as Humanidades Digitais, através da edição digital,
+            das bases de dados, da visualização de dados e das
+            infraestruturas de investigação.
+        </p>
+
+        <div class="img">
+            <img src="imagens/image2.jpeg" alt="Testemunho do Livro dos Mortos">
+            <img src="imagens/image3.png" alt="Ilustração do Livro dos Mortos">
+        </div>
+
+        <h2>3. Quem são os autores e editores?</h2>
+
+        <p>
+            Segundo a ficha da EADH, a equipa do projeto inclui
+            Marcus Müller e outros investigadores da área da
+            Egiptologia, assim como Ulrike Henny, Patrick Sahle
+            e Jonathan Blumtritt, entre outros elementos ligados
+            às Humanidades Digitais.
+        </p>
+
+        <p>
+            O projeto teve origem na Universidade de Bona, no início
+            da década de 1990, quando Ursula Rößler-Köhler formou
+            o grupo de investigação «Totenbuch-Projekt».
+        </p>
+
+        <p>
+            A Egiptologia da Universidade de Colónia, com a participação
+            de Heinz-Josef Thissen, também esteve envolvida no projeto.
+            As traduções dos sortilégios são da responsabilidade de
+            Burkhard Backes.
+        </p>
+
+        <h2>4. Que instituições alojam e/ou patrocinam o projeto?</h2>
+
+        <p>
+            O projeto contou com a participação de várias instituições.
+            Entre os principais parceiros encontram-se a Universidade
+            de Bona, através da área de Egiptologia, e a Universidade
+            de Colónia, através do Cologne Center for eHumanities (CCeH).
+        </p>
+
+        <p>
+            O financiamento foi assegurado inicialmente pela DFG
+            (Deutsche Forschungsgemeinschaft), durante dez anos,
+            a partir de 1994.
+        </p>
+
+        <p>
+            Em 2004, a Academia de Ciências e Artes da Renânia do
+            Norte-Vestefália assumiu o projeto por mais nove anos.
+            O portal foi desenvolvido pelo CCeH por encargo desta
+            Academia.
+        </p>
+
+        <div class="img">
+            <img src="imagens/image9.jpeg" alt="Universidade de Bona">
+            <img src="imagens/image10.jpeg" alt="Universidade de Colónia">
+            <img src="imagens/image11.jpeg" alt="DFG">
+            <img src="imagens/image12.jpeg" alt="Academia de Ciências e Artes da Renânia do Norte-Vestefália">
+        </div>
+
+        <h2>5. Que critérios foram aplicados na seleção e digitalização?</h2>
+
+        <p>
+            O principal objetivo científico é estudar a evolução do
+            Livro dos Mortos, tendo em conta os textos, as ilustrações
+            e a organização dos manuscritos no seu conjunto.
+        </p>
+
+        <p>
+            Para isso, foram selecionados testemunhos representativos
+            de diferentes períodos históricos, assim como manuscritos
+            excecionais que apresentam características diferentes
+            do padrão habitual.
+        </p>
+
+        <p>
+            O trabalho de edição está associado a duas coleções
+            impressas: «Handschriften des Altägyptischen Totenbuches»
+            (HAT), com 13 volumes, e «Studien zum Altägyptischen
+            Totenbuch» (SAT), com 16 volumes.
+        </p>
+
+        <p>
+            Para selecionar os manuscritos mais significativos,
+            foi necessário obter primeiro uma visão geral dos
+            materiais conservados em diferentes partes do mundo.
+            Assim surgiu o arquivo digital, que reúne quase todas
+            as fontes conhecidas.
+        </p>
+
+        <p>
+            O arquivo funciona como uma base de dados de informação
+            essencial e imagens, não correspondendo a uma edição
+            integral de cada objeto. Os objetos recebem identificadores
+            Trismegistos (TM) e endereços permanentes (PURL).
+        </p>
+
+        <div class="img">
+            <img src="imagens/image13.jpeg" alt="Studien zum Altägyptischen Totenbuch">
+            <img src="imagens/image14.jpeg" alt="Handschriften des Altägyptischen Totenbuches">
+        </div>
+
+        <h2>6. Como está organizado o site (estrutura e navegabilidade)?</h2>
+
+        <p>
+            O site apresenta um cabeçalho com o título e o subtítulo
+            do projeto, acompanhado por um formulário de pesquisa.
+            A navegação pode ser feita através de duas formas:
+            a pesquisa facetada e a navegação orientada por menus.
+        </p>
+
+        <p>
+            Existem secções como «Objetos e Transmissão»
+            (Objekte und Überlieferung) e «O Projeto» (Das Projekt),
+            onde são apresentados os objetivos e a história da iniciativa.
+        </p>
+
+        <p>
+            Cada objeto possui uma página própria, com a respetiva
+            descrição, imagens e indicação de como deve ser citado.
+            Um exemplo é o objeto TM 57577, um papiro de Turim.
+        </p>
+
+        <h2>7. Que ferramentas oferece ao utilizador?</h2>
+
+        <p>
+            O projeto disponibiliza várias ferramentas que facilitam
+            a pesquisa e a consulta dos testemunhos:
+        </p>
+
+        <ul>
+            <li>
+                Pesquisa facetada, com filtros por sortilégios,
+                tipo de objeto, datação, proveniência, localização,
+                escrita e estilo das vinhetas.
+            </li>
+            <li>
+                Possibilidade de escolher a pesquisa por texto,
+                vinheta ou ambos.
+            </li>
+            <li>
+                Pesquisa livre com operadores, como OR, o sinal +
+                para AND, o sinal - para excluir termos e aspas
+                para procurar expressões exatas.
+            </li>
+            <li>
+                Utilização de caracteres universais, pesquisa difusa
+                e pesquisa por proximidade.
+            </li>
+            <li>
+                Visualizações e gráficos sobre a organização e
+                transmissão dos testemunhos do corpus.
+            </li>
+            <li>
+                Ordenação dos resultados por características,
+                como o tipo de objeto e a datação.
+            </li>
+            <li>
+                Ligações às traduções, bibliografia e endereços
+                permanentes para citação.
+            </li>
+        </ul>
+
+        <h2>8. Como posso usá-lo enquanto leitor(a)?</h2>
+
+        <p>
+            Um utilizador pode começar a pesquisa através de um
+            sortilégio específico ou de um determinado tipo de objeto.
+            Depois, pode aplicar filtros por época e local de conservação
+            e abrir as fichas individuais para consultar imagens,
+            descrições e bibliografia.
+        </p>
+
+        <p>
+            Também é possível explorar as visualizações para compreender
+            a distribuição dos testemunhos ao longo do tempo e identificar
+            os sortilégios mais frequentes.
+        </p>
+
+        <p>
+            O projeto destina-se tanto a especialistas e investigadores
+            como a leitores e ao público em geral. Para fins académicos,
+            as fichas podem ser citadas utilizando a referência indicada
+            pelo próprio projeto, incluindo o número TM e o endereço
+            do respetivo objeto.
+        </p>
+
+        <h2>9. De que forma altera o conhecimento e o uso dos artefactos culturais?</h2>
+
+        <p>
+            Os testemunhos do Livro dos Mortos encontram-se atualmente
+            distribuídos por museus e coleções de vários países,
+            sendo que a origem de muitos deles é desconhecida.
+        </p>
+
+        <p>
+            O arquivo digital permite reunir virtualmente estes objetos
+            e compará-los à escala de todo o corpus. Esta possibilidade
+            seria muito mais difícil através de consultas presenciais
+            ou apenas com recurso a edições impressas.
+        </p>
+
+        <p>
+            A publicação online facilita o trabalho dos investigadores,
+            reduzindo a necessidade de deslocações. Além disso,
+            as visualizações permitem desenvolver novas questões
+            de investigação, como o estudo das variações na ordem
+            dos sortilégios.
+        </p>
+
+        <h2>10. Acesso e propriedade dos materiais</h2>
+
+        <p>
+            O acesso ao portal é aberto e gratuito. No entanto,
+            parte das imagens apresenta restrições legais, sendo
+            necessário efetuar um registo e iniciar sessão para
+            conseguir consultá-las.
+        </p>
+
+        <p>
+            A ficha do projeto na EADH encontra-se sob a licença
+            Creative Commons Atribuição 3.0 (CC BY 3.0).
+            Contudo, não foi identificada uma licença global
+            que abranja todos os dados e imagens disponibilizados
+            no portal.
+        </p>
+
+        <p>
+            O projeto solicita que os objetos sejam citados através
+            da referência ao «Totenbuchprojekt Bonn», acompanhada
+            do respetivo número TM e do endereço da página do objeto.
+        </p>
+
+        <h2>11. Mantém-se ativo?</h2>
+
+        <p>
+            O arquivo está disponível online desde março de 2012.
+            Segundo a informação da EADH, é mantido de forma contínua,
+            tanto a nível tecnológico pelo CCeH como a nível dos
+            conteúdos pela comunidade de Egiptologia.
+        </p>
+
+        <p>
+            O CCeH e a plataforma digitalhumanities.de identificam
+            o projeto como um recurso importante para a investigação
+            internacional.
+        </p>
+
+        <p>
+            Apesar da manutenção contínua indicada pelas instituições,
+            não foram encontradas datas recentes que permitam
+            identificar com precisão as últimas atualizações
+            do portal.
+        </p>
+
+        <h2>12. Sugestões aos responsáveis</h2>
+
+        <p>
+            Depois da análise do projeto, consideramos que existem
+            algumas melhorias que poderiam facilitar a sua utilização
+            e aumentar a acessibilidade:
+        </p>
+
+        <ul>
+            <li>
+                Disponibilizar de forma mais visível uma licença
+                para os dados e imagens, explicando as restrições
+                de acesso.
+            </li>
+            <li>
+                Criar uma API ou permitir a exportação de dados
+                em formatos como CSV, JSON ou TEI.
+            </li>
+            <li>
+                Disponibilizar o site em mais línguas e criar
+                um guia de utilização destinado ao público não
+                especializado.
+            </li>
+            <li>
+                Indicar claramente a data da última atualização
+                e o plano de manutenção a longo prazo.
+            </li>
+            <li>
+                Modernizar o design e melhorar a acessibilidade,
+                verificando também o funcionamento em dispositivos
+                móveis.
+            </li>
+        </ul>
+
+        <h2>Referências</h2>
+
+        <p>
+            EADH. Book of the Dead Project.
+            <a href="https://eadh.org/projects/book-dead-project" target="_blank">
+                https://eadh.org/projects/book-dead-project
+            </a>
+        </p>
+
+        <p>
+            Totenbuch-Projekt Bonn. Das altägyptische Totenbuch.
+            Ein digitales Textzeugenarchiv.
+            <a href="https://totenbuch.awk.nrw.de/" target="_blank">
+                https://totenbuch.awk.nrw.de/
+            </a>
+        </p>
+
+        <p>
+            DHd-Blog (2012). Das altägyptische Totenbuch –
+            Ein digitales Textzeugenarchiv.
+            <a href="https://dhd-blog.org/?p=747" target="_blank">
+                https://dhd-blog.org/?p=747
+            </a>
+        </p>
+
+        <p>
+            CCeH (2023). The Ancient Egyptian Book of the Dead.
+            <a href="https://cceh.uni-koeln.de/en/portfolio/the-ancient-egyptian-book-of-the-dead/" target="_blank">
+                Consultar referência
+            </a>
+        </p>
+
+        <p>
+            digitalhumanities.de. Das altägyptische Totenbuch.
+            <a href="https://digitalhumanities.de/projekt/das-altaegyptische-totenbuch/" target="_blank">
+                Consultar referência
+            </a>
+        </p>
+
     </div>
-    <div class="background">
-<img src="imagens/background do trabalho.jpg" alt="img1">
-    </div>
+
 </body>
 </html>
